@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "economy": {
+    "starting_money": 0.0,
+    "base_cable_mbps": 1.0,
+    "rack_sequence_growth": 0.16,
+    "row_sequence_growth": 0.012,
+    "rack_complete_bonus": 0.15,
+    "row_complete_bonus": 0.12,
+    "five_row_bonus": 0.06,
+    "income_per_mbps": 1.0,
+    "row_completion_reward_base": 200.0,
+    "row_completion_reward_step": 50.0,
+    "hall_completion_reward": 5000.0,
+    "save_interval_sec": 20.0,
+    "money_emit_interval_sec": 0.15,
+    "robot_speed_duration_factor": 0.6,
+    "robot_speed_move_factor": 0.55
+  },
+  "disturbances": {
+    "tick_interval": 0.25,
+    "dust_per_sec": 0.0030,
+    "dust_active_per_sec": 0.0012,
+    "dust_max_penalty": 0.35,
+    "dust_warn_threshold": 0.60,
+    "heat_gain_per_sec_full": 0.012,
+    "heat_base_cooling_per_sec": 0.0035,
+    "heat_max_penalty": 0.45,
+    "heat_warn_threshold": 0.65,
+    "vent_per_sec": 0.25,
+    "clean_per_sec": 0.25,
+    "loose_base_chance_per_sec": 0.0005,
+    "loose_heat_factor": 0.0035,
+    "loose_dust_factor": 0.0030,
+    "loose_insertion": 0.55,
+    "loose_speed_factor": 0.45,
+    "loose_decay_per_sec": 0.015,
+    "loose_warn_insertion": 0.85,
+    "manual_action_interval": 0.10,
+    "auto_cooling_passive_per_level": 0.004,
+    "robot_cooling_per_sec": 0.14,
+    "robot_cleaning_per_sec": 0.11,
+    "robot_maintenance_interval": 3.0,
+    "robot_helper_cycle_time": 4.5,
+    "robot_move_speed_base": 3.4
+  },
+  "manual": {
+    "walk_speed": 5.2,
+    "sprint_speed": 7.4,
+    "jump_velocity": 5.2,
+    "gravity": 13.5,
+    "carry_base": 1,
+    "reach_base": 3.2,
+    "camera_height": 1.62,
+    "scanner_range": 28.0,
+    "interaction_repeat_sec": 0.12
+  },
+  "stats_base": {
+    "walk_speed_add": 0.0,
+    "carry_add": 0.0,
+    "reach_add": 0.0,
+    "clean_power_add": 0.0,
+    "vent_power_add": 0.0,
+    "loose_resist_add": 0.0,
+    "robot_speed_add": 0.0,
+    "cooling_power_add": 0.0,
+    "base_value_mult_add": 0.0,
+    "income_mult_add": 0.0,
+    "mbps_mult_add": 0.0,
+    "rack_growth_add": 0.0,
+    "row_growth_add": 0.0,
+    "rack_bonus_add": 0.0,
+    "row_bonus_add": 0.0,
+    "five_row_bonus_add": 0.0,
+    "scanner": 0.0,
+    "flashlight": 0.0,
+    "music_system": 0.0,
+    "decor_level": 0.0,
+    "robot_helper": 0.0,
+    "robot_cleaner": 0.0,
+    "robot_maintenance": 0.0,
+    "auto_cooling": 0.0
+  },
+  "upgrades": [
+    {
+      "id": "faster_nic", "category": "speed", "icon": "chip",
+      "name_de": "Schnellere Netzwerkkarte", "name_en": "Faster Network Card",
+      "desc_de": "Jedes Kabel bringt 25 % mehr Mbit/s. Pro Stufe.",
+      "desc_en": "Each cable delivers 25% more Mbit/s per level.",
+      "max_level": 8, "base_cost": 60.0, "cost_multiplier": 1.55,
+      "effect": "base_value_mult_add", "value_per_level": 0.25
+    },
+    {
+      "id": "link_bundling", "category": "speed", "icon": "link",
+      "name_de": "Link-Bündelung", "name_en": "Link Bundling",
+      "desc_de": "Erhöht alle Einnahmen um 15 % pro Stufe.",
+      "desc_en": "Increases all income by 15% per level.",
+      "max_level": 6, "base_cost": 180.0, "cost_multiplier": 1.75,
+      "effect": "income_mult_add", "value_per_level": 0.15
+    },
+    {
+      "id": "rack_synergy", "category": "speed", "icon": "rack",
+      "name_de": "Rack-Synergie", "name_en": "Rack Synergy",
+      "desc_de": "Jedes weitere Kabel im selben Unterrack ist 5 Prozentpunkte mehr wert.",
+      "desc_en": "Each extra cable in the same subrack is worth 5 percentage points more.",
+      "max_level": 5, "base_cost": 280.0, "cost_multiplier": 1.85,
+      "effect": "rack_growth_add", "value_per_level": 0.05
+    },
+    {
+      "id": "row_synergy", "category": "speed", "icon": "rows",
+      "name_de": "Reihen-Synergie", "name_en": "Row Synergy",
+      "desc_de": "Jedes Kabel in derselben Reihe steigert den Wert weiterer Kabel.",
+      "desc_en": "Each cable in the same row lifts the value of later cables.",
+      "max_level": 5, "base_cost": 520.0, "cost_multiplier": 1.90,
+      "effect": "row_growth_add", "value_per_level": 0.006
+    },
+    {
+      "id": "full_rack_bonus", "category": "speed", "icon": "check",
+      "name_de": "Volles Rack", "name_en": "Full Rack",
+      "desc_de": "Volle Unterracks geben 5 Prozentpunkte mehr Bonus.",
+      "desc_en": "Full subracks give 5 percentage points more bonus.",
+      "max_level": 4, "base_cost": 650.0, "cost_multiplier": 1.95,
+      "effect": "rack_bonus_add", "value_per_level": 0.05
+    },
+    {
+      "id": "row_bonus", "category": "speed", "icon": "flag",
+      "name_de": "Reihen-Bonus", "name_en": "Row Bonus",
+      "desc_de": "Fertige Reihen geben 5 Prozentpunkte mehr Bonus.",
+      "desc_en": "Completed rows give 5 percentage points more bonus.",
+      "max_level": 4, "base_cost": 1100.0, "cost_multiplier": 2.00,
+      "effect": "row_bonus_add", "value_per_level": 0.05
+    },
+    {
+      "id": "hall_five_bonus", "category": "speed", "icon": "hall",
+      "name_de": "Hallen-Takt", "name_en": "Hall Rhythm",
+      "desc_de": "Je 5 fertige Reihen gibt es 3 Prozentpunkte mehr Gesamtbonus.",
+      "desc_en": "Every 5 completed rows add 3 percentage points to the global bonus.",
+      "max_level": 3, "base_cost": 2400.0, "cost_multiplier": 2.10,
+      "effect": "five_row_bonus_add", "value_per_level": 0.03
+    },
+    {
+      "id": "turbo_backbone", "category": "speed", "icon": "bolt",
+      "name_de": "Turbo-Backbone", "name_en": "Turbo Backbone",
+      "desc_de": "Erhöht den gesamten Hallen-Download um 20 % pro Stufe.",
+      "desc_en": "Raises total hall download speed by 20% per level.",
+      "max_level": 5, "base_cost": 1500.0, "cost_multiplier": 2.00,
+      "effect": "mbps_mult_add", "value_per_level": 0.20
+    },
+    {
+      "id": "helper_robot", "category": "automation", "icon": "robot",
+      "name_de": "Sortierroboter", "name_en": "Sorting Robot",
+      "desc_de": "Ein Roboter holt Kabel aus dem Haufen und steckt sie ins richtige Rack. Pro Stufe einer mehr.",
+      "desc_en": "A robot fetches cables from the heap and plugs them into the right rack. One more per level.",
+      "max_level": 4, "base_cost": 320.0, "cost_multiplier": 2.20,
+      "effect": "robot_helper", "value_per_level": 1.0
+    },
+    {
+      "id": "robot_servos", "category": "automation", "icon": "gear",
+      "name_de": "Roboter-Servos", "name_en": "Robot Servos",
+      "desc_de": "Alle Roboter arbeiten 22 % schneller pro Stufe.",
+      "desc_en": "All robots work 22% faster per level.",
+      "max_level": 5, "base_cost": 220.0, "cost_multiplier": 1.70,
+      "effect": "robot_speed_add", "value_per_level": 0.22
+    },
+    {
+      "id": "cleaner_robot", "category": "automation", "icon": "broom",
+      "name_de": "Reinigungsroboter", "name_en": "Cleaning Robot",
+      "desc_de": "Ein Roboter befreit Racks von Staub. Pro Stufe einer mehr.",
+      "desc_en": "A robot clears dust from racks. One more per level.",
+      "max_level": 3, "base_cost": 380.0, "cost_multiplier": 2.30,
+      "effect": "robot_cleaner", "value_per_level": 1.0
+    },
+    {
+      "id": "maintenance_robot", "category": "automation", "icon": "wrench",
+      "name_de": "Wartungsroboter", "name_en": "Maintenance Robot",
+      "desc_de": "Ein Roboter drückt lockere Kabel wieder fest. Pro Stufe einer mehr.",
+      "desc_en": "A robot pushes loose cables back in. One more per level.",
+      "max_level": 3, "base_cost": 520.0, "cost_multiplier": 2.40,
+      "effect": "robot_maintenance", "value_per_level": 1.0
+    },
+    {
+      "id": "auto_cooling", "category": "automation", "icon": "snow",
+      "name_de": "Kühlmodule", "name_en": "Cooling Modules",
+      "desc_de": "Kühlroboter und passive Kühlung senken die Hitze. Pro Stufe ein Modul mehr.",
+      "desc_en": "Cooling robots and passive cooling lower heat. One more module per level.",
+      "max_level": 4, "base_cost": 440.0, "cost_multiplier": 2.00,
+      "effect": "auto_cooling", "value_per_level": 1.0
+    },
+    {
+      "id": "swarm_ai", "category": "automation", "icon": "brain",
+      "name_de": "Schwarm-KI", "name_en": "Swarm AI",
+      "desc_de": "Alle Roboter werden nochmals 28 % schneller pro Stufe.",
+      "desc_en": "All robots become another 28% faster per level.",
+      "max_level": 4, "base_cost": 1300.0, "cost_multiplier": 1.90,
+      "effect": "robot_speed_add", "value_per_level": 0.28
+    },
+    {
+      "id": "gripper_arm", "category": "tools", "icon": "arm",
+      "name_de": "Greifarm", "name_en": "Gripper Arm",
+      "desc_de": "Erhöht die Greifreichweite um 0,6 m pro Stufe.",
+      "desc_en": "Extends grab reach by 0.6 m per level.",
+      "max_level": 4, "base_cost": 90.0, "cost_multiplier": 1.70,
+      "effect": "reach_add", "value_per_level": 0.6
+    },
+    {
+      "id": "cable_cart", "category": "tools", "icon": "cart",
+      "name_de": "Kabelwagen", "name_en": "Cable Cart",
+      "desc_de": "Trage ein Kabel mehr mit dir. Pro Stufe.",
+      "desc_en": "Carry one more cable with you per level.",
+      "max_level": 3, "base_cost": 160.0, "cost_multiplier": 1.90,
+      "effect": "carry_add", "value_per_level": 1.0
+    },
+    {
+      "id": "scanner", "category": "tools", "icon": "scan",
+      "name_de": "Rack-Scanner", "name_en": "Rack Scanner",
+      "desc_de": "Zeigt beim Anvisieren und Tragen das Ziel-Rack und markiert es im Gang.",
+      "desc_en": "Shows the target rack when aiming or carrying and highlights it in the aisle.",
+      "max_level": 1, "base_cost": 220.0, "cost_multiplier": 1.0,
+      "effect": "scanner", "value_per_level": 1.0
+    },
+    {
+      "id": "air_duster", "category": "tools", "icon": "wind",
+      "name_de": "Druckluft-Set", "name_en": "Air Duster Set",
+      "desc_de": "Reinigt Racks 70 % schneller pro Stufe (zusätzlich zum Tuch).",
+      "desc_en": "Cleans racks 70% faster per level (on top of the cloth).",
+      "max_level": 4, "base_cost": 120.0, "cost_multiplier": 1.80,
+      "effect": "clean_power_add", "value_per_level": 0.70
+    },
+    {
+      "id": "premium_plugs", "category": "tools", "icon": "plug",
+      "name_de": "Premium-Stecker", "name_en": "Premium Plugs",
+      "desc_de": "Lockere Kabel lösen sich deutlich seltener. Pro Stufe.",
+      "desc_en": "Loose cables happen much less often per level.",
+      "max_level": 4, "base_cost": 240.0, "cost_multiplier": 1.85,
+      "effect": "loose_resist_add", "value_per_level": 0.30
+    },
+    {
+      "id": "hand_fan", "category": "tools", "icon": "fan",
+      "name_de": "Handlüfter", "name_en": "Hand Fan",
+      "desc_de": "Manuelles Lüften kühlt 50 % stärker pro Stufe.",
+      "desc_en": "Manual venting cools 50% more per level.",
+      "max_level": 3, "base_cost": 140.0, "cost_multiplier": 1.80,
+      "effect": "vent_power_add", "value_per_level": 0.50
+    },
+    {
+      "id": "running_shoes", "category": "player", "icon": "shoe",
+      "name_de": "Laufschuhe", "name_en": "Running Shoes",
+      "desc_de": "Du läufst 0,5 m/s schneller pro Stufe.",
+      "desc_en": "You walk 0.5 m/s faster per level.",
+      "max_level": 5, "base_cost": 80.0, "cost_multiplier": 1.60,
+      "effect": "walk_speed_add", "value_per_level": 0.50
+    },
+    {
+      "id": "carry_harness", "category": "player", "icon": "bag",
+      "name_de": "Tragegeschirr", "name_en": "Carry Harness",
+      "desc_de": "Trage ein Kabel mehr gleichzeitig. Pro Stufe.",
+      "desc_en": "Carry one more cable at once per level.",
+      "max_level": 4, "base_cost": 130.0, "cost_multiplier": 1.75,
+      "effect": "carry_add", "value_per_level": 1.0
+    },
+    {
+      "id": "long_arms", "category": "player", "icon": "hand",
+      "name_de": "Lange Arme", "name_en": "Long Arms",
+      "desc_de": "Erhöht die Greifreichweite um 0,5 m pro Stufe.",
+      "desc_en": "Extends grab reach by 0.5 m per level.",
+      "max_level": 3, "base_cost": 110.0, "cost_multiplier": 1.80,
+      "effect": "reach_add", "value_per_level": 0.50
+    },
+    {
+      "id": "flashlight", "category": "comfort", "icon": "lamp",
+      "name_de": "Taschenlampe", "name_en": "Flashlight",
+      "desc_de": "Schaltet mit F eine warme Lampe ein.",
+      "desc_en": "Toggle a warm lamp with F.",
+      "max_level": 1, "base_cost": 70.0, "cost_multiplier": 1.0,
+      "effect": "flashlight", "value_per_level": 1.0
+    },
+    {
+      "id": "hall_sound", "category": "comfort", "icon": "note",
+      "name_de": "Hallensound", "name_en": "Hall Sound",
+      "desc_de": "Schaltet ruhige Ambient-Musik frei.",
+      "desc_en": "Unlocks calm ambient music.",
+      "max_level": 1, "base_cost": 250.0, "cost_multiplier": 1.0,
+      "effect": "music_system", "value_per_level": 1.0
+    },
+    {
+      "id": "green_oases", "category": "comfort", "icon": "leaf",
+      "name_de": "Grüne Oasen", "name_en": "Green Oases",
+      "desc_de": "Topfpflanzen und gemütliches Grün ziehen in die Halle ein.",
+      "desc_en": "Potted plants and cozy greenery move into the hall.",
+      "max_level": 3, "base_cost": 180.0, "cost_multiplier": 1.80,
+      "effect": "decor_level", "value_per_level": 1.0
+    },
+    {
+      "id": "neon_accents", "category": "comfort", "icon": "spark",
+      "name_de": "Neon-Akzente", "name_en": "Neon Accents",
+      "desc_de": "Warme Lichterketten und Neonbögen schmücken den Vorplatz.",
+      "desc_en": "Warm string lights and neon arches decorate the forecourt.",
+      "max_level": 2, "base_cost": 320.0, "cost_multiplier": 2.00,
+      "effect": "decor_level", "value_per_level": 1.0
+    }
+  ]
+}

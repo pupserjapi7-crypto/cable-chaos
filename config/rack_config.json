@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "seed": 424242,
+  "default_ports": 8,
+  "rows": [
+    { "id": "A", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "B", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "C", "subracks": ["A", "B", "C", "D"], "ports": 6 },
+    { "id": "D", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "E", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "F", "subracks": ["A", "B", "C", "D"], "ports": 10 },
+    { "id": "G", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "H", "subracks": ["A", "B", "C"], "ports": 8 },
+    { "id": "I", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "J", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "K", "subracks": ["A", "B", "C", "D"], "ports": 10 },
+    { "id": "L", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "M", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "N", "subracks": ["A", "B", "C"], "ports": 8 },
+    { "id": "O", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "P", "subracks": ["A", "B", "C", "D"], "ports": 12 },
+    { "id": "Q", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "R", "subracks": ["A", "B", "C", "D"], "ports": 8 },
+    { "id": "S", "subracks": ["A", "B", "C"], "ports": 8 },
+    { "id": "T", "subracks": ["A", "B", "C", "D"], "ports": 8 }
+  ]
+}

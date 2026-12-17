@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/economy_sim.gd" id="1_econ"]
+[ext_resource type="Script" path="res://scripts/economy/robot_manager.gd" id="2_robots"]
+
+[node name="EconomySim" type="Node"]
+script = ExtResource("1_econ")
+
+[node name="RobotManager" type="Node3D" parent="."]
+script = ExtResource("2_robots")

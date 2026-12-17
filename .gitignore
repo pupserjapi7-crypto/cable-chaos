@@ -1,0 +1,18 @@
+# Godot 4
+.godot/
+*.translation
+
+# Local build output (Windows builds are attached to GitHub Releases)
+build/
+
+# Local reference screenshots (third-party; not redistributed)
+reference/
+
+# Local Freebuff project metadata
+.freebuff/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

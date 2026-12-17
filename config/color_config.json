@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "marking_order": ["A", "B", "C", "D"],
+  "rows": {
+    "A": { "hue": 352.0, "sat": 0.82, "val": 0.98, "name_de": "Karmin", "name_en": "Crimson" },
+    "B": { "hue": 18.0, "sat": 0.90, "val": 1.00, "name_de": "Mandarine", "name_en": "Tangerine" },
+    "C": { "hue": 35.0, "sat": 0.90, "val": 1.00, "name_de": "Bernstein", "name_en": "Amber" },
+    "D": { "hue": 50.0, "sat": 0.86, "val": 1.00, "name_de": "Gold", "name_en": "Gold" },
+    "E": { "hue": 68.0, "sat": 0.80, "val": 0.96, "name_de": "Limette", "name_en": "Lime" },
+    "F": { "hue": 95.0, "sat": 0.72, "val": 0.92, "name_de": "Blattgrün", "name_en": "Leaf" },
+    "G": { "hue": 128.0, "sat": 0.68, "val": 0.84, "name_de": "Smaragd", "name_en": "Emerald" },
+    "H": { "hue": 156.0, "sat": 0.70, "val": 0.84, "name_de": "Minze", "name_en": "Mint" },
+    "I": { "hue": 174.0, "sat": 0.74, "val": 0.86, "name_de": "Türkis", "name_en": "Teal" },
+    "J": { "hue": 190.0, "sat": 0.78, "val": 0.96, "name_de": "Cyan", "name_en": "Cyan" },
+    "K": { "hue": 203.0, "sat": 0.82, "val": 1.00, "name_de": "Himmelblau", "name_en": "Sky" },
+    "L": { "hue": 218.0, "sat": 0.82, "val": 1.00, "name_de": "Azur", "name_en": "Azure" },
+    "M": { "hue": 234.0, "sat": 0.78, "val": 1.00, "name_de": "Kobalt", "name_en": "Cobalt" },
+    "N": { "hue": 252.0, "sat": 0.72, "val": 0.98, "name_de": "Indigo", "name_en": "Indigo" },
+    "O": { "hue": 270.0, "sat": 0.72, "val": 0.96, "name_de": "Violett", "name_en": "Violet" },
+    "P": { "hue": 288.0, "sat": 0.72, "val": 0.95, "name_de": "Purpur", "name_en": "Purple" },
+    "Q": { "hue": 306.0, "sat": 0.76, "val": 0.97, "name_de": "Magenta", "name_en": "Magenta" },
+    "R": { "hue": 324.0, "sat": 0.78, "val": 0.98, "name_de": "Fuchsie", "name_en": "Fuchsia" },
+    "S": { "hue": 338.0, "sat": 0.78, "val": 0.98, "name_de": "Rosé", "name_en": "Rose" },
+    "T": { "hue": 8.0, "sat": 0.76, "val": 0.94, "name_de": "Koralle", "name_en": "Coral" }
+  },
+  "markings": {
+    "A": { "id": "plain", "label_de": "Einfarbig", "label_en": "Solid", "stripes": 0, "dots": 0, "symbol": "—" },
+    "B": { "id": "stripe1", "label_de": "Ein Streifen", "label_en": "One stripe", "stripes": 1, "dots": 0, "symbol": "▮" },
+    "C": { "id": "stripe2", "label_de": "Zwei Streifen", "label_en": "Two stripes", "stripes": 2, "dots": 0, "symbol": "▮▮" },
+    "D": { "id": "dots", "label_de": "Punktmuster", "label_en": "Dot pattern", "stripes": 0, "dots": 5, "symbol": "⁙" }
+  },
+  "colorblind": {
+    "plug_label": true,
+    "sign_always_text": true
+  }
+}
