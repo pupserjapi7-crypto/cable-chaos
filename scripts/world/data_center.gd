@@ -149,13 +149,14 @@ func _on_rack_vented(rack_id: String, amount: float) -> void:
 # ---------------------------------------------------------------------------
 
 func get_spawn_transform(peer_id: int = 1) -> Transform3D:
+	# Online: use the stable roster color index as the spawn slot. Sorting by
+	# peer id would shift slots when a client joins late and can put a late
+	# joiner on a spawn slot that another player already occupies.
 	var slot := posmod(peer_id - 1, 6)
 	if Net.is_online() and not Net.players.is_empty():
-		var ids: Array = Net.players.keys()
-		ids.sort()
-		var idx := ids.find(peer_id)
-		if idx >= 0:
-			slot = idx % 6
+		var info: Dictionary = Net.players.get(peer_id, {})
+		if not info.is_empty() and info.has("color_index"):
+			slot = posmod(int(info.get("color_index", 0)), 6)
 	return WorldLayout.spawn_transform(slot + 1)
 
 

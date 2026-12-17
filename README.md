@@ -13,7 +13,7 @@ Ein gemütlicher Koop-Kabelsortierer für Godot 4. In einer riesigen Rechenzentr
 
 | Startmenü | Shop „Kabelbörse“ |
 |---|---|
-| ![Startmenü](docs/media/menu.png) | ![Shop „Kabelbörse“](docs/media/shop.jpg) |
+| ![Startmenü](docs/media/menu.jpg) | ![Shop „Kabelbörse“](docs/media/shop.jpg) |
 
 ---
 
@@ -112,6 +112,7 @@ project.godot            Godot-Projekt (Forward+, Autoloads, Hauptszene scenes/m
 icon.svg                 Eigenes prozedurales Icon
 LICENSE                  MIT-Lizenz
 THIRD_PARTY_NOTICES.md   Lizenzhinweise (Godot Engine)
+COPYRIGHT.txt            vollständige Copyright-/Lizenzhinweise der Godot Engine 4.7.2
 config/                  rack_config.json, color_config.json, balance.json (datengetrieben)
 shared/                  Autoloads (ConfigDB, Events, GameState, Net) + Datenklassen
 scenes/main.tscn         Hauptszene (scripts/main.gd = Integrator)
@@ -161,6 +162,7 @@ Alle Tests wurden mit Godot 4.7.2 auf Windows ausgeführt.
 | Solo-Smoke-Test (96 Checks) | `godot --headless --fixed-fps 60 --path . res://scenes/ui/_qa_solo.tscn` | **96/96 bestanden** |
 | Koop-Test Host (19 Checks) | `godot --headless --path . res://scenes/ui/_qa_coop.tscn -- --role=host --port=7794 --name=HostQA` | **19/19 bestanden**, keine Fehler |
 | Koop-Test Client (19 Checks) | `godot --headless --path . res://scenes/ui/_qa_coop.tscn -- --role=client --port=7794 --name=ClientQA` | **19/19 bestanden**, keine Fehler |
+| Koop-Test 6 Spieler (Host 18, je Client 10 Checks) | `res://scenes/ui/_qa_coop6.tscn` mit 1 Host + 5 Clients inkl. Late Join (Ablauf unten) | **18/18 Host, je 10/10 Clients bestanden** |
 | Fenster-/Sichtprüfung | QA-Screenshots (1280×720 und 1920×1080) | Menü, HUD, Shop, Karte, Pause und Einstellungen visuell geprüft; nichts abgeschnitten |
 | Performance (Fenster, Forward+, RTX 5060) | `… -- --qa-auto=solo --qa-perf=1 --qa-frames=10 --qa-seconds=1` | **Ø 468 FPS**, min. 133 FPS, 2,14 ms Ø-Frame, 674 Draw Calls, 640 Kabel; Ziel 60 FPS deutlich erreicht |
 
@@ -168,20 +170,16 @@ Alle Tests wurden mit Godot 4.7.2 auf Windows ausgeführt.
 
 **Koop-Testabdeckung (`scripts/ui/_qa_coop.gd`):** Vollständiger UI-Fluss in zwei Prozessen (Host-Lobby über Formular, Client-Beitritt, Lobby-Liste, Start), Remote-Spieler-Spawn auf beiden Seiten, host-autoritatives Greifen/Einstecken durch den Client, gemeinsamer Kauf (Client kauft Taschenlampe), Roboter-Zuweisung durch Client, Chat in beide Richtungen, Bewegungssynchronisation des Remote-Spielers (2,31 m übertragen), Host verlässt Schicht → Client zeigt Reconnect-Überlagerung, drei Versuche, Rückkehr ins Hauptmenü mit Hinweis.
 
+**6-Spieler-Koop-Test (`scripts/ui/_qa_coop6.gd`):** Ein Host und fünf Client-Prozesse. Die ersten vier Clients treten der Lobby bei (5 Spieler, 1 freier Platz), der Host startet die Schicht, der fünfte Client tritt per Late Join bei. Geprüft werden 6 Spieler in der Lobby, 6 getrennte Spawn-Plätze, host-autoritatives Greifen/Einstecken durch alle fünf Clients (je ein Kabel in AB, AC, AD, BA, BB; Host in AA), gemeinsamer Roboter-Kauf, Roboter-Zuweisung durch Client 1, Chat von allen Clients zum Host und Host-Chat an alle, Bewegungs-Synchronisation aller fünf Clients und die Rückmeldung aller Teilnehmer. Ablauf: Host mit `--role=host --port=7796 --name=Host6` starten, Clients 1–4 mit `--role=client --port=7796 --name=Client1 --idx=1` bis `--name=Client4 --idx=4` starten, ca. 9 s warten (der Test-Host startet, sobald 4 Clients in der Lobby sind), dann Client 5 mit `--name=Client5 --idx=5` starten.
+
 **Getestete Einschränkungen / Hinweise:**
 
-- Koop wurde mit **2 Instanzen** (1 Host + 1 Client) automatisiert getestet. Der ENet-Pfad ist für bis zu 6 Spieler ausgelegt (5 Clients + Host); 3–6 Spieler wurden nicht separat automatisiert durchgespielt.
+- Koop wurde automatisiert mit **2 Instanzen** (1 Host + 1 Client, je 19 Checks) und mit **6 Instanzen** (1 Host + 5 Clients inklusive Late Join; Host 18 Checks, je Client 10 Checks) getestet. Ein manueller Durchlauf mit 6 echten Personen an getrennten Rechnern steht aus.
 - Die Kabelanzahl entspricht der Spezifikation (60–80 Racks, 6–12 Ports → **640 Kabel**). Das Performanceziel 60 FPS wird erreicht; die Kabelphysik simuliert nur nahe/gehaltene Kabel, der Rest ist MultiMesh/gesleept.
 - Prozedurale Audio-Erzeugung ist auf hörbaren, ruhigen Klang ausgelegt; eine musikalische Bewertung per Ohr fand im automatisierten Test nicht statt.
 - Beim Beenden eines **Fenster**-Laufs meldet der Godot-Renderer beim Herunterfahren ggf. `7 RIDs of type "Texture" were leaked` (Engine-Shutdown-Hinweis, kein Laufzeitfehler; im Headless-Betrieb tritt er nicht auf).
 - Für einen eigenen Windows-Export müssen die Godot-4.7.2-Export-Templates installiert sein.
 - QA-Hooks in `scripts/main.gd` (nur nach `--`): `--qa-auto=solo|host|join`, `--qa-overlay=shop|map|pause|settings|settings_menu`, `--qa-screenshot=<pfad>`, `--qa-frames=N`, `--qa-perf=1`, `--qa-seconds=N`, `--qa-port`, `--qa-addr`, `--qa-name`. Sie sind im Normalbetrieb inaktiv.
-
-## Bekannte Einschränkungen / Teststand
-
-- Automatisiert geprüft: Solo (96 Checks), Koop mit 2 Instanzen (je 19 Checks), Spielerlogik (105 Checks), die Welt-API und 26 zusätzliche Integrationschecks (nächster freier Port, Koop-Spawnplätze, Seed-Sync, Insertion-Tween mit Klick bei 1.0, Recoil bei Ablehnung). Der Windows-Build startet headless mit Exit 0 (siehe oben).
-- Nicht abschließend geprüft: ein vollständiger manueller Durchlauf mit Maus/Tastatur, eine Runde mit 6 echten Spielern und eine Audio-Bewertung nach Gehör. Die Koop-Tests liefen mit 2 Instanzen; der ENet-Code ist für 6 Spieler ausgelegt.
-- Die Kabelphysik simuliert nur nahe, gehaltene Kabel; der Rest ist MultiMesh/gesleept. Das Performanceziel 60 FPS wird erreicht.
 
 ## Beitragen
 
@@ -191,4 +189,4 @@ Issues und Pull Requests sind willkommen. Bitte vor einem PR die vorhandenen QA-
 
 Der Quellcode und alle im Repository enthaltenen eigenen Inhalte (prozedurale Meshes, UI, Sounds, Texte und Screenshots) stehen unter der [MIT-Lizenz](LICENSE).
 
-Die als Inspirations- und Layout-Referenz genutzten Screenshots eines anderen Spiels sind aus urheberrechtlichen Gründen **nicht Teil dieses Repositories** und werden nicht veröffentlicht. Genannte Marken und Spielnamen gehören ihren jeweiligen Rechteinhabern; es besteht keine Verbindung zu ihnen. Die Godot Engine wird mit dem Windows-Export weitergegeben und steht unter der MIT-Lizenz (siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+Die als Inspirations- und Layout-Referenz genutzten Screenshots eines anderen Spiels sind aus urheberrechtlichen Gründen **nicht Teil dieses Repositories** und werden nicht veröffentlicht. Genannte Marken und Spielnamen gehören ihren jeweiligen Rechteinhabern; es besteht keine Verbindung zu ihnen. Die Godot Engine wird mit dem Windows-Export weitergegeben; ihre MIT-Lizenz und die vollständigen Drittanbieterhinweise stehen in [COPYRIGHT.txt](COPYRIGHT.txt) und [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

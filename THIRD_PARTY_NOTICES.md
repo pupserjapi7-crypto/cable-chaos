@@ -2,9 +2,17 @@
 
 ## Godot Engine
 
-Cable Chaos is built with the [Godot Engine](https://godotengine.org/), which is
-distributed under the MIT License. The Windows release includes the Godot
-runtime; the engine's license applies to that runtime.
+Cable Chaos is built with the [Godot Engine](https://godotengine.org/) 4.7.2,
+which is distributed under the MIT License. The Windows release includes the
+Godot runtime and libraries from the official export template; the engine's
+license and the licenses of all bundled third-party components apply to that
+runtime.
+
+- [COPYRIGHT.txt](COPYRIGHT.txt) — complete copyright and license information
+  for Godot Engine 4.7.2, including all third-party libraries enabled in the
+  official export templates. This file is taken verbatim from the
+  `4.7.2-stable` tag of the Godot Engine repository.
+- MIT License of the Godot Engine:
 
 ```
 MIT License

@@ -332,6 +332,7 @@ const CONSOLE_POS := Vector3(-10.0, 1.2, 18.6)
 
 # --- Spieler / Orientierung ---
 func get_spawn_transform(peer_id: int = 1) -> Transform3D
+# Online: Spawn-Slot = stabiler color_index des Spielers (auch bei Late Join kollisionsfrei); offline: peer_id-basiert.
 func get_shop_terminal_position() -> Vector3
 func get_console_position() -> Vector3
 func get_robot_dock(slot: int) -> Vector3
@@ -403,22 +404,22 @@ func find_path(from: Vector3, to: Vector3) -> PackedVector3Array
 
 ## 13. Abnahmeliste / Sichtbarkeitsmerkmale
 
-Die fertige Halle gilt als spec-konform, wenn:
+Die fertige Halle gilt als spec-konform, wenn die folgenden Punkte erfüllt sind. Status: umgesetzt und durch Welt-API-Test, QA-Szenen und Screenshots geprüft.
 
-- [ ] Halle 52 × 40 × 11 m, Spawn (0, 0.1, 17.2), Blick −Z, komplett begehbar, Wände/Decke/Boden dicht.
-- [ ] **20 Reihen A–T** an den Tabellenpositionen (4 Spalten × 5 Bänder), **77 Racks**, **640 Kabel**; H/N/S mit 3, alle anderen mit 4 Unterracks; Ports 6/8/10/12 laut Config.
-- [ ] Alle Rack-IDs im Schema `Reihenbuchstabe + Unterbuchstabe` (AA…TD), lückenlos; Unterrackschilder zeigen ID, Reihenfarbstreifen und Markierungssymbol.
-- [ ] Große Reihenschilder an jedem Clusterkopf mit Reihenbuchstabe, Bereich (z. B. „AA–AD“) und Markierungs-Chips; zusätzlich Deckenbuchstaben, Bodenlabels und Wegweiser.
-- [ ] Rackfarben und Markierungen kommen aus `ConfigDB`/`color_config.json`; keine hartcodierten Ersatzfarben.
-- [ ] Zentraler Kabelhaufen bei (0, 0, 11.0), 12,4 × 4,6 × 1,0 m, Kollision und Navigationssperre; `get_pile_sample_point` deterministisch.
-- [ ] Kabeltrassen auf y = 3,35 über jeder Reihe, `get_rack_tray_anchor` korrekt; Portpositionen/Transformationen exakt nach 5.1.
-- [ ] Boden reflektierend mit 2-m-Raster und dunklen Gitterstreifen vor/hinter jeder Reihe; Reihen-Farbstreifen und Bodenlabels lesbar.
-- [ ] Dunkelblaue Paneele, umlaufendes bernsteinfarbenes Leuchtband bei y = 4,25, warme Wandaufhellung, 4 Service-Pfeiler mit orangem Ring, Dachbinder, Laufsteg + Querbrücke, hängende Deko-Kabelschlaufen (y ≥ 5,6, nicht interaktiv).
-- [ ] Leitstand mit Display/Pult, Shop-Kiosk „Kabelbörse“ bei (−4,9, 18,7), Techniknische und 6 Roboter-Docks vorhanden.
-- [ ] Zustandsvisuals für Staub, Hitze, Wackelkontakt, volle Unterracks, fertige Reihen, Halle online und Leitstand-Prozentanzeige funktionieren und respektieren `balance.json`-Schwellen.
-- [ ] `find_path` findet zuverlässig Wege zwischen Docks, Haufenrand und jeder Rackfront; `get_rack_interaction` erkennt Racks und lose Kabel.
-- [ ] Keine Originalnamen, -logos, -schriftzüge oder -texte (kein „Untangle The Internet“, kein „Loudbox“, kein „S1“–„S5“).
-- [ ] Headless-Start ohne Fehler; 60-FPS-Budget eingehalten (Abschnitt 12).
+- [x] Halle 52 × 40 × 11 m, Spawn (0, 0.1, 17.2), Blick −Z, komplett begehbar, Wände/Decke/Boden dicht.
+- [x] **20 Reihen A–T** an den Tabellenpositionen (4 Spalten × 5 Bänder), **77 Racks**, **640 Kabel**; H/N/S mit 3, alle anderen mit 4 Unterracks; Ports 6/8/10/12 laut Config.
+- [x] Alle Rack-IDs im Schema `Reihenbuchstabe + Unterbuchstabe` (AA…TD), lückenlos; Unterrackschilder zeigen ID, Reihenfarbstreifen und Markierungssymbol.
+- [x] Große Reihenschilder an jedem Clusterkopf mit Reihenbuchstabe, Bereich (z. B. „AA–AD“) und Markierungs-Chips; zusätzlich Deckenbuchstaben, Bodenlabels und Wegweiser.
+- [x] Rackfarben und Markierungen kommen aus `ConfigDB`/`color_config.json`; keine hartcodierten Ersatzfarben.
+- [x] Zentraler Kabelhaufen bei (0, 0, 11.0), 12,4 × 4,6 × 1,0 m, Kollision und Navigationssperre; `get_pile_sample_point` deterministisch.
+- [x] Kabeltrassen auf y = 3,35 über jeder Reihe, `get_rack_tray_anchor` korrekt; Portpositionen/Transformationen exakt nach 5.1.
+- [x] Boden reflektierend mit 2-m-Raster und dunklen Gitterstreifen vor/hinter jeder Reihe; Reihen-Farbstreifen und Bodenlabels lesbar.
+- [x] Dunkelblaue Paneele, umlaufendes bernsteinfarbenes Leuchtband bei y = 4,25, warme Wandaufhellung, 4 Service-Pfeiler mit orangem Ring, Dachbinder, Laufsteg + Querbrücke, hängende Deko-Kabelschlaufen (y ≥ 5,6, nicht interaktiv).
+- [x] Leitstand mit Display/Pult, Shop-Kiosk „Kabelbörse“ bei (−4,9, 18,7), Techniknische und 6 Roboter-Docks vorhanden.
+- [x] Zustandsvisuals für Staub, Hitze, Wackelkontakt, volle Unterracks, fertige Reihen, Halle online und Leitstand-Prozentanzeige funktionieren und respektieren `balance.json`-Schwellen.
+- [x] `find_path` findet zuverlässig Wege zwischen Docks, Haufenrand und jeder Rackfront; `get_rack_interaction` erkennt Racks und lose Kabel.
+- [x] Keine Originalnamen, -logos, -schriftzüge oder -texte (kein „Untangle The Internet“, kein „Loudbox“, kein „S1“–„S5“).
+- [x] Headless-Start ohne Fehler; 60-FPS-Budget eingehalten (Abschnitt 12).
 
 ---
 
